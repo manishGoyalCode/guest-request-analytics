@@ -1,0 +1,334 @@
+{
+  "settings": {
+    "number_of_replicas": 0,
+    "index.default_pipeline": "request-enrich"
+  },
+  "mappings": {
+    "dynamic": "true",
+    "properties": {
+      "asn": {
+        "properties": {
+          "asn": {
+            "type": "long"
+          },
+          "ip": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "network": {
+            "type": "keyword"
+          },
+          "organization_name": {
+            "type": "keyword"
+          }
+        }
+      },
+      "body": {
+        "type": "flattened"
+      },
+      "browser": {
+        "properties": {
+          "accept": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "acceptEncoding": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "acceptLanguage": {
+            "properties": {
+              "lang": {
+                "type": "keyword"
+              },
+              "q": {
+                "type": "float"
+              }
+            }
+          },
+          "clientHints": {
+            "type": "flattened"
+          },
+          "doNotTrack": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "primaryLanguage": {
+            "type": "keyword"
+          },
+          "userAgent": {
+            "type": "keyword"
+          }
+        }
+      },
+      "client": {
+        "properties": {
+          "connectionType": {
+            "type": "keyword"
+          },
+          "deviceMemoryGB": {
+            "type": "float"
+          },
+          "devicePixelRatio": {
+            "type": "float"
+          },
+          "hardwareConcurrency": {
+            "type": "integer"
+          },
+          "languages": {
+            "type": "keyword"
+          },
+          "locale": {
+            "type": "keyword"
+          },
+          "maxTouchPoints": {
+            "type": "integer"
+          },
+          "platform": {
+            "type": "keyword"
+          },
+          "prefersDark": {
+            "type": "boolean"
+          },
+          "screenHeight": {
+            "type": "integer"
+          },
+          "screenResolution": {
+            "type": "keyword"
+          },
+          "screenWidth": {
+            "type": "integer"
+          },
+          "timezone": {
+            "type": "keyword"
+          },
+          "timezoneOffsetMin": {
+            "type": "integer"
+          },
+          "webdriver": {
+            "type": "boolean"
+          }
+        }
+      },
+      "fetchMetadata": {
+        "properties": {
+          "dest": {
+            "type": "keyword"
+          },
+          "mode": {
+            "type": "keyword"
+          },
+          "origin": {
+            "type": "keyword"
+          },
+          "referer": {
+            "type": "keyword"
+          },
+          "site": {
+            "type": "keyword"
+          }
+        }
+      },
+      "geo": {
+        "properties": {
+          "city": {
+            "type": "keyword"
+          },
+          "country": {
+            "type": "keyword"
+          },
+          "latLong": {
+            "type": "keyword"
+          },
+          "location": {
+            "type": "geo_point"
+          },
+          "note": {
+            "type": "text",
+            "index": false
+          },
+          "region": {
+            "type": "keyword"
+          },
+          "source": {
+            "type": "keyword"
+          },
+          "timezone": {
+            "type": "keyword"
+          }
+        }
+      },
+      "geoip": {
+        "properties": {
+          "city_name": {
+            "type": "keyword"
+          },
+          "continent_name": {
+            "type": "keyword"
+          },
+          "country_iso_code": {
+            "type": "keyword"
+          },
+          "country_name": {
+            "type": "keyword"
+          },
+          "location": {
+            "type": "geo_point"
+          },
+          "region_name": {
+            "type": "keyword"
+          },
+          "timezone": {
+            "type": "keyword"
+          }
+        }
+      },
+      "identity": {
+        "properties": {
+          "cookieNames": {
+            "type": "keyword"
+          },
+          "loggedIn": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "text",
+            "index": false
+          }
+        }
+      },
+      "network": {
+        "properties": {
+          "clientIp": {
+            "type": "ip"
+          },
+          "forwardedFor": {
+            "type": "keyword"
+          },
+          "serverLocalAddress": {
+            "type": "ip"
+          },
+          "serverLocalPort": {
+            "type": "integer"
+          },
+          "socketFamily": {
+            "type": "keyword"
+          },
+          "socketRemoteAddress": {
+            "type": "ip"
+          },
+          "socketRemotePort": {
+            "type": "integer"
+          }
+        }
+      },
+      "rawHeaders": {
+        "type": "flattened"
+      },
+      "rawHeadersInOrder": {
+        "type": "keyword",
+        "index": false
+      },
+      "receivedAt": {
+        "type": "date"
+      },
+      "request": {
+        "properties": {
+          "host": {
+            "type": "keyword"
+          },
+          "httpVersion": {
+            "type": "keyword"
+          },
+          "method": {
+            "type": "keyword"
+          },
+          "path": {
+            "type": "keyword"
+          },
+          "protocol": {
+            "type": "keyword"
+          },
+          "query": {
+            "type": "flattened"
+          },
+          "rawUrl": {
+            "type": "keyword"
+          }
+        }
+      },
+      "ua": {
+        "properties": {
+          "browser": {
+            "type": "keyword"
+          },
+          "browserVersion": {
+            "type": "keyword"
+          },
+          "device": {
+            "type": "keyword"
+          },
+          "os": {
+            "type": "keyword"
+          }
+        }
+      },
+      "user_agent": {
+        "properties": {
+          "device": {
+            "properties": {
+              "name": {
+                "type": "keyword"
+              },
+              "type": {
+                "type": "keyword"
+              }
+            }
+          },
+          "name": {
+            "type": "keyword"
+          },
+          "original": {
+            "type": "keyword"
+          },
+          "os": {
+            "properties": {
+              "full": {
+                "type": "keyword"
+              },
+              "name": {
+                "type": "keyword"
+              },
+              "version": {
+                "type": "keyword"
+              }
+            }
+          },
+          "version": {
+            "type": "keyword"
+          }
+        }
+      }
+    }
+  }
+}

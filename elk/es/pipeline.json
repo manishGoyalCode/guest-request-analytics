@@ -1,0 +1,40 @@
+{
+  "description": "GeoIP + User-Agent parsing for request dumps",
+  "processors": [
+    {
+      "geoip": {
+        "field": "network.clientIp",
+        "target_field": "geoip",
+        "ignore_missing": true,
+        "ignore_failure": true,
+        "properties": [
+          "continent_name",
+          "country_name",
+          "country_iso_code",
+          "region_name",
+          "city_name",
+          "location",
+          "timezone"
+        ]
+      }
+    },
+    {
+      "geoip": {
+        "field": "network.clientIp",
+        "target_field": "asn",
+        "database_file": "GeoLite2-ASN.mmdb",
+        "ignore_missing": true,
+        "ignore_failure": true
+      }
+    },
+    {
+      "user_agent": {
+        "field": "browser.userAgent",
+        "target_field": "user_agent",
+        "ignore_missing": true
+      }
+    }
+  ],
+  "created_date_millis": 1796026380970,
+  "modified_date_millis": 1796026380970
+}

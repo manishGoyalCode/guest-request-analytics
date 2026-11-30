@@ -1,0 +1,14 @@
+# Elasticsearch / Kibana binaries, data and logs (downloaded by elk/setup.sh)
+elk/elasticsearch-*/
+elk/kibana-*/
+elk/*.tar.gz
+elk/logs/
+
+# Captured request data
+request-dump.json
+
+# Misc
+.chromium/
+node_modules/
+.DS_Store
+.env
